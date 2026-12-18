@@ -1,0 +1,22 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+/data/
+/backups/
+/Inbox/*
+!/Inbox/.gitkeep
+
+# Local screenshots, databases, environment and credentials
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite*-wal
+*.sqlite*-shm
+*.db-wal
+*.db-shm
+*.log
+node_modules/
+.pytest_cache/

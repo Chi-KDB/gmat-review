@@ -1,0 +1,198 @@
+/* Keep the practice player separate from the library and the answer review. */
+body:has(.exam-shell) { display: block; padding: 0; overflow: hidden; }
+body:has(.exam-shell) .app-bar { display: none; }
+.view:has(.exam-shell) { width: 100%; max-width: none; margin: 0; padding: 0; }
+.exam-shell {
+  --exam-edge: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --exam-bar: #078cbd;
+  --exam-head: #3c3737;
+  --exam-font: Tahoma, Verdana, Arial, sans-serif;
+  --exam-leading: 1.21875;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  height: 100dvh; background: white; color: black;
+  font: 400 1rem/var(--exam-leading) var(--exam-font); -webkit-font-smoothing: auto;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+.exam-header, .exam-footer { color: white; background: var(--exam-bar); }
+.exam-head, .exam-time-actions, .exam-clock, .exam-card-clock, .exam-context, .exam-section-wrap,
+.exam-context-actions, .exam-reading, .exam-tools, .exam-fonts, .exam-actions {
+  display: flex; align-items: center;
+}
+.exam-head {
+  background: var(--exam-head); gap: 24px; padding: 0 max(15px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
+  border-top: env(safe-area-inset-top) solid var(--exam-head); min-height: calc(53px + env(safe-area-inset-top));
+}
+.exam-head h1 { margin-right: auto; font: inherit; white-space: nowrap; }
+.exam-status { display: grid; justify-items: end; gap: 2px; padding-block: 4px; }
+.exam-stat-number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exam-clock, .exam-card-clock { gap: 8px; white-space: nowrap; }
+.exam-clock::before {
+  content: ""; width: 14px; height: 14px; box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 50%;
+  background: linear-gradient(currentColor,currentColor) center 2px / 1px 4px no-repeat,
+              linear-gradient(currentColor,currentColor) 6px 6px / 3px 1px no-repeat;
+}
+.exam-stat-label { font: 400 .8rem/1.3 var(--sans); }
+.exam-head [data-state="warning"] { color: #ffe181; }
+.exam-head [data-state="overtime"] { color: #ffb9b2; }
+.exam-head :is([data-state="paused"], [data-state="hidden"]) .exam-stat-number { font: .9rem/1.35 var(--sans); }
+.exam-time-actions { gap: 2px; }
+.exam-card-clock { margin-right: 8px; padding-right: 14px; border-right: 1px solid #ffffff50; }
+.exam-context {
+  justify-content: space-between; flex-wrap: wrap; min-height: 26px;
+  padding-inline: max(15px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+}
+.exam-section-wrap { min-width: 0; gap: 10px; flex-wrap: wrap; }
+.exam-section { overflow-wrap: anywhere; }
+.exam-batch-badge { padding-left: 10px; border-left: 1px solid #ffffff80; font: .8rem var(--sans); white-space: nowrap; }
+.exam-shell :is(.exam-control, .exam-time-toggle, .exam-font, .exam-submit) {
+  min-height: 26px; padding: 2px 9px; border: 0; border-radius: 0;
+  color: white; background: transparent; font: 400 .8rem/1.25 var(--sans); white-space: nowrap;
+}
+.exam-fonts .button { min-width: 28px; padding-inline: 5px; font-family: var(--exam-font); }
+.exam-fonts .button[aria-pressed="true"] { background: #0003; }
+:is(.exam-header,.exam-footer) button:hover:not(:disabled) { background: #0004; }
+:is(.exam-header,.exam-footer) button:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+
+/* Reference geometry in CSS pixels at 100% zoom. The English text has
+   a common size, even on a large monitor. Keep equations in MathML. */
+.exam-stage { min-height: 0; min-width: 0; position: relative; }
+.exam-content {
+  height: 100%; padding-block: 2.1875em; overflow: auto;
+  font: inherit; letter-spacing: normal;
+}
+.exam-content:focus-visible, .exam-content .passage:focus-visible { outline-offset: -3px; }
+.exam-content .question, .exam-content .question-right { gap: 1.25em; }
+.exam-content .question-right { padding-inline: var(--exam-edge); }
+.exam-content .stem, .exam-content .passage .prose, .exam-content .option-text,
+.exam-content .question-table { font: inherit; color: black; letter-spacing: normal; }
+.exam-content .stem, .exam-content .option-text { white-space: pre-line; }
+.exam-content .cr-bold { color: inherit; }
+.exam-statement {
+  display: grid; grid-template-columns: 1.9375em minmax(0, 1fr); align-items: baseline;
+  margin-top: 1lh; margin-left: 1.8125em;
+}
+.exam-statement.roman {
+  margin-left: 0; grid-template-columns: 1.5em minmax(0, 1fr); column-gap: .7em;
+  font-family: "Times New Roman", serif; font-size: 1.125em;
+}
+.exam-statement.roman > :first-child { text-align: right; }
+.exam-statement.roman + .roman { margin-top: .56em; }
+.exam-content .question .passage {
+  padding: 0 var(--exam-edge) 1.25em; border: none; border-bottom: 2px solid #aaa; border-radius: 0; background: white;
+}
+.exam-content .passage-head { display: none; }
+.exam-content .passage.rc-font-sm { font-size: .875rem; }
+.exam-content .passage.rc-font-lg { font-size: 1.125rem; }
+.exam-content .passage .prose p { text-indent: 1.5em; white-space: pre-line; }
+.exam-content .passage .prose p + p { margin-top: 1lh; }
+.exam-content .exam-highlight .cr-bold { background: #ffce00; font-weight: 400; }
+.exam-content .question-right > * { flex-shrink: 0; }
+.exam-content .question-figure { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.exam-content .question-figure img { max-height: min(50dvh, 580px); object-fit: contain; border: 0; border-radius: 0; }
+.exam-content .question-table { width: auto; margin-inline: auto; }
+.exam-content .question-table :is(th, td) { border-color: black; padding: .15em .6em; }
+.exam-content .question-table th { background: white; font-weight: 400; text-align: center; }
+.exam-content .question-table td:not(:first-child) { text-align: center; }
+.exam-content .math-inline { display: inline-block; vertical-align: middle; overflow-x: auto; }
+.exam-content .math-inline math, .exam-content .math-display math { font-size: 1em; }
+
+/* The entire row remains clickable. Reserve a narrow edge for the
+   optional strike action without moving the answers on hover. */
+.exam-content .options { gap: 0; margin-top: .5em; }
+.exam-content .option-row {
+  display: grid; grid-template-columns: 13px minmax(0, 1fr); align-items: center; gap: 21px;
+  min-height: 0; padding: .53125em 8px .53125em 21px; border: 0; border-radius: 0;
+}
+.exam-content .option-row, .exam-content .option-row:hover, .exam-content .option-row:has(input:checked) {
+  background: transparent;
+}
+.exam-content .option-row input[type="radio"] {
+  position: static; width: 13px; height: 13px; margin: 0; padding: 0;
+  cursor: inherit; opacity: 1; accent-color: auto;
+}
+.exam-content .option-row .letter { display: none; }
+.exam-content .option-text { min-width: 0; }
+.exam-content .option-row:has(input:focus-visible) { outline: 1px dotted black; outline-offset: -2px; }
+.exam-content .option-row input:focus-visible { outline: none; }
+.exam-content .option-row:has(input:disabled) { cursor: default; }
+.exam-content .option-row:has(input:disabled) .strike-toggle { visibility: hidden; }
+.exam-content .button.strike-toggle {
+  position: absolute; right: -22px; width: 30px; min-height: 28px; padding: 0;
+  font: 400 12px/1.25 var(--sans); border: 0; border-radius: 2px; color: #485961; white-space: nowrap;
+}
+.exam-content .option-eliminated { opacity: 1; }
+.exam-content .option-eliminated .option-text { color: #606060; text-decoration: line-through; }
+.exam-content .option-eliminated .strike-toggle, .exam-content .strike-toggle:hover { color: #005d82; background: #e8f3fa; }
+.pause-veil {
+  position: absolute; inset: 0; z-index: 5; display: grid; overflow: auto;
+  place-items: center; background: white;
+}
+.pause-veil[hidden] { display: none; }
+.pause-box { display: grid; gap: 16px; justify-items: center; padding: 20px; }
+.pause-box strong { font-size: 1.35rem; }
+.pause-box .button.primary { min-width: 140px; min-height: 44px; }
+.exam-footer { padding-bottom: env(safe-area-inset-bottom); }
+.exam-footer .feedback:not(:empty) { margin: 0; padding: 8px var(--exam-edge); background: white; color: var(--danger); }
+.exam-actions { justify-content: space-between; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+.exam-tools .exam-control, .exam-shell .exam-submit {
+  padding: 6px 15px; min-height: 40px; font-size: .9rem; border-right: 1px solid #ffffff65;
+}
+.exam-shell .exam-submit { border: 0; border-left: 1px solid #ffffff65; min-width: 110px; }
+.exam-submit::after {
+  content: ""; width: 8px; height: 8px; margin-left: 6px; border-top: 2px solid; border-right: 2px solid;
+  transform: rotate(45deg);
+}
+.exam-shell .exam-submit:disabled { opacity: .68; }
+
+@media (min-width: 941px) {
+  .exam-content.exam-split { overflow: hidden; padding: 0; }
+  .exam-content .question-split {
+    height: 100%; align-items: stretch; gap: 0; grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .exam-content .question-split::after {
+    content: ""; position: absolute; inset: 0 auto 0 calc(50% - 3px); width: 4px;
+    background: #d0d0d0; border-left: 1px solid #aaa; border-right: 1px solid black; pointer-events: none;
+  }
+  .exam-content .question-split .passage, .exam-content .question-split .question-right {
+    min-height: 0; overflow: auto; padding: 22px var(--exam-edge);
+  }
+  .exam-content .question-split .passage {
+    position: static; max-height: none; padding-right: calc(var(--exam-edge) + 3px); border: 0;
+  }
+  .exam-content .question-split .question-right { padding-left: calc(var(--exam-edge) + 3px); }
+}
+@media (max-width: 940px) {
+  .exam-reading .exam-layout-switch { display: none; }
+  .exam-content .question.question-split { display: flex; align-items: stretch; }
+  .exam-content .question-split .passage { max-height: none; overflow: visible; position: static; }
+}
+@media (max-width: 740px) {
+  .exam-head { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; padding: 5px 10px; }
+  .exam-status { grid-column: 2; grid-row: 1; padding: 0; }
+  .exam-time-actions { grid-column: 1 / -1; justify-content: flex-end; font-size: .875rem; }
+  .exam-card-clock { margin-right: auto; border: 0; padding: 0; }
+  .exam-head h1, .exam-status, .exam-section { font-size: .9rem; }
+  .exam-context { padding-inline: 10px 4px; }
+  .exam-section-wrap { gap: 4px; }
+  .exam-batch-badge { font-size: .72rem; padding-left: 5px; }
+  .exam-shell :is(.exam-control, .exam-time-toggle, .exam-font) { min-height: 32px; padding-inline: 5px; font-size: .78rem; }
+  .exam-shell { --exam-edge: max(15px, env(safe-area-inset-left), env(safe-area-inset-right)); --exam-leading: 1.35; }
+  .exam-content { padding-block: 18px; }
+  .exam-content .options { margin-top: 0; }
+  .exam-content .option-row { padding: 10px 23px 10px 1px; gap: 12px; min-height: 44px; }
+  .exam-content .button.strike-toggle { right: -13px; width: 32px; min-height: 36px; opacity: 1; }
+  .exam-statement { margin-left: .5em; }
+  .exam-tools .exam-control { padding-inline: 8px; min-height: 42px; }
+  .exam-shell .exam-submit { min-width: 82px; font-size: .8rem; padding-inline: 8px; min-height: 42px; }
+}
+@media (pointer: coarse) {
+  .exam-content .button.strike-toggle { opacity: 1; }
+}
+@media (max-width: 380px) {
+  .exam-head { padding-inline: 6px; }
+  .exam-card-clock { gap: 4px; font-size: .8rem; }
+  .exam-stat-label { font-size: .7rem; }
+  .exam-time-actions { flex-wrap: wrap; }
+  .exam-context-actions { margin-left: auto; }
+  .exam-tools .exam-control { padding-inline: 5px; }
+}

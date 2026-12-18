@@ -1,0 +1,44 @@
+.practice-view .button[hidden] { display: none; }
+.reveal-stack { grid-template-columns: minmax(0, 1fr); }
+.reveal-stack .session-bar {
+  width: 100%; max-width: none; grid-template-columns: 1fr minmax(85px, 180px) 1fr;
+  gap: 10px; align-items: center;
+}
+.reveal-stack .session-bar .button { justify-self: start; }
+.reveal-stack .session-right { font-size: .78rem; letter-spacing: .04em; text-align: right; overflow-wrap: anywhere; }
+.reveal-stack .verdict {
+  position: sticky; z-index: 2; top: 8px; padding: 15px 20px;
+  background: var(--paper); border: 1px solid var(--rule);
+  box-shadow: 0 -10px 0 var(--canvas), var(--shadow-sheet);
+}
+.reveal-stack .verdict.good { border-left: 4px solid var(--success); }
+.reveal-stack .verdict.bad { border-left: 4px solid var(--danger); }
+.reveal-stack .verdict-time { font-size: .88rem; font-weight: 600; color: var(--muted); }
+.answer-comparison { display: none; }
+.reveal-grid > *, .review-column .pane { min-width: 0; overflow-wrap: anywhere; }
+.review-column .definition-grid:empty { display: none; }
+.review-column .pill { white-space: normal; }
+.review-column .review-notes .definition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.review-column .disclosure { scroll-margin-block-start: 130px; }
+.review-column .review-explanation p { line-height: 1.75; }
+.practice-view .history .button { margin-inline-start: auto; }
+
+@media (max-width: 940px) {
+  .reveal-grid .review-column { order: -1; }
+  .comparison-summary { display: none; }
+  .verdict.bad .button.primary { background: transparent; border-color: var(--accent); color: var(--accent); }
+  .answer-comparison { display: grid; gap: 8px; }
+  .answer-comparison .option-row { padding: 10px 12px; }
+  .answer-comparison .option-text { font-size: .96rem; }
+  .answer-label { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .05em; margin-bottom: 2px; }
+  .answer-correct .answer-label { color: var(--success); }
+  .answer-wrong .answer-label { color: var(--danger); }
+}
+@media (max-width: 640px) {
+  .reveal-stack .session-bar { grid-template-columns: auto 1fr; }
+  .reveal-stack .session-right { display: none; }
+  .reveal-stack .verdict { padding: 12px 14px; gap: 8px; }
+  .reveal-stack .verdict h1 { font-size: 1.12rem; }
+  .reveal-stack .verdict .button { margin-inline-start: auto; }
+  .reveal-stack .verdict .pill { display: none; }
+}

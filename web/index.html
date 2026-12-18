@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#EDEBE6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="GMAT 错题本">
+    <title>GMAT 错题本</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/practice.css">
+    <link rel="stylesheet" href="/exam.css">
+    <script defer src="/vendor/katex.min.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <a class="skip-link" href="#screen">跳到主要内容</a>
+    <header class="app-bar">
+      <div class="toolbar">
+        <a href="#/" id="brand" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-copy">
+            <strong>GMAT 错题本</strong>
+            <span class="brand-sub" aria-hidden="true">REVIEW ARCHIVE</span>
+          </span>
+        </a>
+        <nav id="navigation" aria-label="主导航">
+          <span class="nav-indicator" aria-hidden="true"></span>
+          <a data-page="home" href="#/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-7h-5v7H4a1 1 0 0 1-1-1Z"/></svg>
+            今日复习
+          </a>
+          <a data-page="library" href="#/library">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2.5"/><path d="M5 5h14M8 2h8"/></svg>
+            错题库
+          </a>
+          <a data-page="analytics" href="#/analytics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+            学习分析
+          </a>
+          <a data-page="imports" href="#/imports">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v12m-5-5 5 5 5-5M3 13v5.5A2.5 2.5 0 0 0 5.5 21h13a2.5 2.5 0 0 0 2.5-2.5V13"/></svg>
+            导入记录
+          </a>
+        </nav>
+        <div class="toolbar-tools">
+          <div id="sprint-countdown"></div>
+          <button type="button" id="shortcut-trigger" title="快捷键说明 (?)" aria-label="快捷键说明">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5.5 9h.2m4 0h.2m4 0h.2m4 0h.2M5.5 12h.2m4 0h.2m4 0h.2m4 0h.2M8 15.2h8"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="screen" tabindex="-1" aria-label="主要内容"></main>
+    <dialog id="shortcut-dialog" class="modal-dialog" aria-labelledby="shortcut-title">
+      <div class="modal-head">
+        <h2 id="shortcut-title">快捷键与操作说明</h2>
+        <button type="button" class="button quiet modal-close" id="shortcut-close">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-group">
+          <h3>复习卡片（作答前）</h3>
+          <dl class="shortcut-list">
+            <div><dt><kbd>A</kbd> – <kbd>L</kbd> / <kbd>1</kbd> – <kbd>9</kbd></dt><dd>选择对应选项</dd></div>
+            <div><dt><kbd>Shift</kbd> + 选项字母 / 右键选项</dt><dd>划除或恢复选项</dd></div>
+            <div><dt><kbd>Enter</kbd></dt><dd>提交当前所选答案</dd></div>
+            <div><dt><kbd>T</kbd></dt><dd>显示 / 隐藏计时器读秒</dd></div>
+            <div><dt><kbd>P</kbd></dt><dd>暂停 / 继续计时</dd></div>
+            <div><dt>顶部「重置计时」</dt><dd>仅将当前题目的计时清零重算</dd></div>
+          </dl>
+        </div>
+        <div class="shortcut-group">
+          <h3>复习卡片（提交后）</h3>
+          <dl class="shortcut-list">
+            <div><dt><kbd>N</kbd> / <kbd>→</kbd></dt><dd>进入下一题</dd></div>
+            <div><dt>点击自评标签</dt><dd>即时保存并刷新下次复习建议</dd></div>
+          </dl>
+        </div>
+        <div class="shortcut-group">
+          <h3>导入与校对</h3>
+          <dl class="shortcut-list">
+            <div><dt><kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>V</kbd></dt><dd>在首页、错题库或导入记录粘贴截图，原图页可粘贴替换图</dd></div>
+            <div><dt><kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>S</kbd></dt><dd>在草稿核对页保存当前草稿</dd></div>
+            <div><dt><kbd>?</kbd></dt><dd>打开或关闭本快捷键面板</dd></div>
+          </dl>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

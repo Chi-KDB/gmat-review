@@ -1,0 +1,33 @@
+{
+  "importIds": ["imp_REPLACE_ME"],
+  "data": {
+    "subject": "DI",
+    "type": "Graphics Interpretation",
+    "format": "single",
+    "optionCount": 5,
+    "expectsFigure": true,
+    "front": {
+      "stem": "According to the chart, on which day did the warehouse pack 600 orders?",
+      "options": [
+        {"id": "A", "text": "Monday"},
+        {"id": "B", "text": "Tuesday"},
+        {"id": "C", "text": "Wednesday"},
+        {"id": "D", "text": "Monday and Tuesday"},
+        {"id": "E", "text": "Not enough information"}
+      ],
+      "figures": [
+        {
+          "kind": "image",
+          "alt": "Bar chart of orders packed from Monday to Wednesday. The vertical axis is in hundreds of orders.",
+          "crop": {"importId": "imp_REPLACE_ME", "x": 59, "y": 459, "width": 755, "height": 302}
+        }
+      ]
+    },
+    "answer": {"suggestedOptionId": "C"},
+    "review": {
+      "topic": "读图与单位",
+      "agentSuggestion": "Compare the height of each bar with the 6 tick on the vertical axis, which uses hundreds of orders."
+    },
+    "checks": [{"note": "请将截图上的答案标记与建议选项核对。", "resolved": false}]
+  }
+}
